@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aligarh NetKnights | Badminton Rankings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="shuttle-icon">🏸</div>
+                <h1>Aligarh NetKnights</h1>
+                <p class="subtitle">Daily Badminton Rankings & Match Tracker</p>
+            </div>
+        </header>
+
+        <main>
+            <div class="leaderboard-container glass-panel glow-effect">
+                <div class="table-responsive">
+                    <table id="leaderboard">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Player</th>
+                                <th>Played</th>
+                                <th>W</th>
+                                <th>L</th>
+                                <th>Points</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body">
+                            <!-- JS will populate this -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Doubles Section -->
+            <div class="section-divider"></div>
+            
+            <header class="section-header">
+                <h2>🏸 Doubles Team Rankings</h2>
+                <p class="subtitle">Daily Team Performance & Pair Rankings</p>
+            </header>
+            
+            <div class="search-container">
+                <input type="text" id="team-search" placeholder="Search player name to find their teams..." class="search-input glass-panel">
+            </div>
+
+            <div class="leaderboard-container glass-panel glow-effect">
+                <div class="table-responsive doubles-table-responsive">
+                    <table id="doubles-leaderboard">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Team Pair</th>
+                                <th>Played</th>
+                                <th>W</th>
+                                <th>L</th>
+                                <th>Points</th>
+                                <th>Win Rate %</th>
+                            </tr>
+                        </thead>
+                        <tbody id="doubles-leaderboard-body">
+                            <!-- JS will populate this -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Team Match Section -->
+            <div class="match-info-container">
+                <div class="match-card glass-panel">
+                    <h3>🟢 Current Playing Teams</h3>
+                    <div class="match-content" id="current-playing">
+                        <p class="text-secondary">No match currently in progress.</p>
+                    </div>
+                </div>
+                
+                <div class="match-card glass-panel">
+                    <h3>📅 Upcoming Matches</h3>
+                    <div class="match-content" id="upcoming-matches">
+                        <p class="text-secondary">No upcoming matches scheduled.</p>
+                    </div>
+                </div>
+                
+                <div class="match-card glass-panel">
+                    <h3>⏱️ Match History</h3>
+                    <div class="match-content" id="match-history">
+                        <p class="text-secondary">No history available yet.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+
+        <footer>
+            <p>Built for Aligarh NetKnights 🏸</p>
+        </footer>
+
+        <button class="floating-btn" id="update-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+            <span>Update Rankings</span>
+        </button>
+    </div>
+
+    <!-- Modal for updating rankings -->
+    <div id="update-modal" class="modal">
+        <div class="modal-content glass-panel">
+            <span class="close-btn">&times;</span>
+            <div class="modal-icon">🏆</div>
+            <h2>Record a Match</h2>
+            
+            <div class="match-type-tabs">
+                <button type="button" class="tab-btn active" id="tab-singles">Singles</button>
+                <button type="button" class="tab-btn" id="tab-doubles">Doubles</button>
+            </div>
+            
+            <form id="match-form" class="match-form">
+                <!-- Singles Fields -->
+                <div id="singles-fields">
+                    <div class="form-group">
+                        <label for="winner-select">Winner</label>
+                        <select id="winner-select" required>
+                            <option value="" disabled selected>Select Winner</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="loser-select">Loser</label>
+                        <select id="loser-select" required>
+                            <option value="" disabled selected>Select Loser</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Doubles Fields -->
+                <div id="doubles-fields" style="display: none;">
+                    <div class="form-group">
+                        <label for="doubles-winner-select">Winning Team</label>
+                        <select id="doubles-winner-select">
+                            <option value="" disabled selected>Select Winning Team</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="doubles-loser-select">Losing Team</label>
+                        <select id="doubles-loser-select">
+                            <option value="" disabled selected>Select Losing Team</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button type="submit" class="submit-btn">Save Match</button>
+                <button type="button" id="reset-btn" class="reset-btn">Reset All Rankings to Zero</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
