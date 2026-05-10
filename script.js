@@ -282,6 +282,12 @@ const resetBtn = document.getElementById('reset-btn');
 matchForm.addEventListener('submit', (e) => {
     e.preventDefault();
     
+    const adminPassword = document.getElementById('admin-password').value;
+    if (adminPassword !== 'mohsin') {
+        alert("Incorrect password! Only authorized users can update the rankings.");
+        return;
+    }
+    
     if (currentMatchType === 'singles') {
         const winnerName = document.getElementById('winner-select').value;
         const loserName = document.getElementById('loser-select').value;
@@ -331,6 +337,12 @@ matchForm.addEventListener('submit', (e) => {
 });
 
 resetBtn.addEventListener('click', () => {
+    const adminPassword = document.getElementById('admin-password').value;
+    if (adminPassword !== 'mohsin') {
+        alert("Incorrect password! Only authorized users can reset the rankings.");
+        return;
+    }
+    
     if(confirm("Are you sure you want to reset all rankings (Singles & Doubles) to zero? This cannot be undone.")) {
         players = JSON.parse(JSON.stringify(defaultPlayers));
         doublesTeams = JSON.parse(JSON.stringify(defaultDoublesTeams));
